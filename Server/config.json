@@ -1,0 +1,205 @@
+{
+  "Enabled": true,
+  "MapOverrides": {
+    "bigmap": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "factory4_day": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "factory4_night": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "factory_event": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "icebreaker": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "interchange": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "laboratory": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "laboratory_dark": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "laboratory_event": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "labyrinth": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "lighthouse": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "rezervbase": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "sandbox": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "sandbox_high": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "sandbox_start": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "shoreline": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "tarkovstreets": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "terminal": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "terminal_ui": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    },
+    "woods": {
+      "DisplayName": {
+        "ch": "",
+        "en": ""
+      },
+      "Description": {
+        "ch": "",
+        "en": ""
+      }
+    }
+  }
+}

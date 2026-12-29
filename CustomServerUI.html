@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒜头 · CustomServerUI 配置</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vh 4vw;background:#10171c;color:#ebefed;font:15px/1.65 "Microsoft YaHei",sans-serif}small,code,p{color:#9fb6bd}header{letter-spacing:2px;color:#ecc277}h1,h2{margin:10px 0}h2{font-size:18px}section{padding:20px;background:#19252c;border:1px solid #304149;border-radius:12px;margin-bottom:16px}
+label{display:inline-block;margin:5px 14px 8px 0}input,select,textarea,button{background:#10181e;color:inherit;font:inherit;border:1px solid #475760;border-radius:6px;padding:9px;max-width:100%}input[type=checkbox]{accent-color:#93decd}textarea,#name{display:block;width:100%;margin:6px 0 12px;resize:vertical}button{background:#a0e2cb;color:#0d201c;cursor:pointer;font-weight:bold;margin:6px 8px 6px 0}button:hover{filter:brightness(1.12)}code{overflow-wrap:anywhere}#sample{background:#0e1419;border-left:3px solid #ecc277;padding:12px;overflow-wrap:anywhere;color:#ecc277}summary{cursor:pointer}#msg{color:#ecc277}
+</style>
+<header>SUANTOU　/　SPT 5.0.x　/　1.0.0</header>
+<h1>CustomServerUI 配置</h1><p>本地离线编辑。下载后手动覆盖对应文件，关闭页面会丢失未导出的修改。</p>
+<section><h2>01　客户端显示名</h2>
+<label>服务器名称 <input id="title" maxlength="32" value="蒜头special"></label><label><input type="checkbox" id="menu" checked>主菜单及悬停</label><label><input type="checkbox" id="selection" checked>角色选择</label><label><input type="checkbox" id="corner" checked>左下角</label>
+<div id="sample"></div><p>仅替换本机 PvE 标题。建议用短名字，游戏内长文字可能被截断。</p>
+<button id="cfg">下载客户端配置</button><code>BepInEx/config/com.suantou.customserverui.cfg</code></section>
+<section><h2>02　服务端地图文案</h2>
+<p>留空沿用游戏原文。可连续编辑多张地图，最后统一导出。更新旧配置前请先导入。</p>
+<label>导入 config.json <input type="file" id="file" accept=".json"></label>
+<div><label>地图 <select id="maps"></select></label><label>语言 <select id="lang"><option value="ch">简体中文</option><option value="en">English</option><option value="ru">Русский</option></select></label><small id="key"></small></div>
+地图名称<input id="name" maxlength="64" placeholder="沿用原名">
+地图简介<textarea id="desc" maxlength="2000" rows="4" placeholder="沿用原简介"></textarea>
+<div id="msg" role="status"></div><button id="json">下载服务端配置</button><code>SPT_Runtime/user/mods/Suantou.CustomServerUI/config.json</code>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const names=['海关','工厂 · 日','工厂 · 夜','工厂 · 活动','破冰船','立交桥','实验室','实验室 · 暗','实验室 · 活动','迷宫','灯塔','储备站','中心区','中心区 · 高等级','中心区 · 新手','海岸线','塔科夫街区','终点站','终点站 · 选图','森林'];
+let data={"Enabled": true, "MapOverrides": {"bigmap": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "factory4_day": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "factory4_night": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "factory_event": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "icebreaker": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "interchange": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "laboratory": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "laboratory_dark": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "laboratory_event": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "labyrinth": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "lighthouse": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "rezervbase": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "sandbox": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "sandbox_high": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "sandbox_start": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "shoreline": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "tarkovstreets": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "terminal": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "terminal_ui": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}, "woods": {"DisplayName": {"ch": "", "en": ""}, "Description": {"ch": "", "en": ""}}}};
+const keys=Object.keys(data.MapOverrides);
+keys.forEach((k,i)=>$('maps').add(new Option(names[i],k)));
+const fields=['DisplayName','Description'];
+const current=()=>data.MapOverrides[$('maps').value];
+function count(){
+ let n=0; for(const m of keys) for(const k of fields) n+=Object.values(data.MapOverrides[m][k]).filter(x=>x.trim()).length;
+ $('msg').textContent='已填写 '+n+' 条'+(data.Enabled?'':' · 配置处于禁用状态');
+}
+function refresh(){
+ $('key').textContent=$('maps').value;
+ $('name').value=current().DisplayName[$('lang').value]||'';
+ $('desc').value=current().Description[$('lang').value]||''; count();
+}
+$('maps').onchange=$('lang').onchange=refresh;
+$('name').oninput=$('desc').oninput=()=>{
+ current().DisplayName[$('lang').value]=$('name').value;
+ current().Description[$('lang').value]=$('desc').value;count();
+};
+$('file').onchange=async()=>{
+ try{
+  const next=JSON.parse((await $('file').files[0].text()).replace(/^\uFEFF/,''));
+  if(typeof next.Enabled!=='boolean'||!next.MapOverrides)throw Error();
+  for(const m of keys)for(const k of fields){
+   const obj=next.MapOverrides[m][k];
+   if(!obj||Array.isArray(obj)||typeof obj!=='object'||Object.values(obj).some(v=>typeof v!=='string'))throw Error();
+  }
+  data=next;refresh();
+ }catch{alert('请选择本版本完整的 config.json。原编辑内容未改变。')}
+};
+function download(n,t){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/octet-stream'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('json').onclick=()=>download('config.json',JSON.stringify(data,null,2));
+$('title').oninput=$('corner').onchange=()=>{$('sample').textContent='左下角示意　Beta version  |  '+($('corner').checked?$('title').value.trim():'PvE')};
+$('cfg').onclick=()=>{
+ const t=$('title').value.trim();
+ if(!t||/[<>\\\t]/.test(t))return alert('请填写纯文本名称，不使用尖括号、制表符或反斜杠。');
+ download('com.suantou.customserverui.cfg',['[General]','Enabled = true','ServerName = '+t,'','[Display]','Menu = '+$('menu').checked,'Selection = '+$('selection').checked,'Corner = '+$('corner').checked,''].join('\r\n'));
+};
+refresh();$('title').oninput();
+</script></html>

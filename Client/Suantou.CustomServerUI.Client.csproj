@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx.Core;BepInEx.Unity.IL2CPP;0Harmony;Il2CppInterop.Runtime">
+      <HintPath>$(GameRoot)/BepInEx/core/%(Identity).dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="CoreServices;Assembly-CSharp;UnityEngine.CoreModule;UnityEngine.UI;Unity.TextMeshPro;Il2Cppmscorlib">
+      <HintPath>$(GameRoot)/BepInEx/interop/%(Identity).dll</HintPath><Private>false</Private>
+    </Reference>
+    <Reference Include="SPTushonka.Reflection">
+      <HintPath>$(GameRoot)/BepInEx/plugins/sptushonka/SPTushonka.Reflection.dll</HintPath><Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
+
